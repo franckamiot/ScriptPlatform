@@ -1,0 +1,215 @@
+{
+  "feature": "Contacts",
+  "scenarios": [
+    {
+      "id": "CTC-001",
+      "title": "Créer un contact",
+      "tags": [
+        "@smoke"
+      ],
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"sidebar-item-contacts\"s]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-create-button\"s]"
+        },
+        {
+          "action": "click",
+          "target": "internal:role=combobox[name=\"Civilité\"i]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"select-option-Mr\"s] >> internal:testid=[data-testid=\"dropdown-list-item-content\"s]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-create-first-name\"s] >> internal:testid=[data-testid=\"text-input\"s]"
+        },
+        {
+          "action": "fill",
+          "target": "internal:testid=[data-testid=\"contact-create-first-name\"s] >> internal:testid=[data-testid=\"text-input\"s]",
+          "value": "{{prenom}}"
+        },
+        {
+          "action": "press",
+          "target": "internal:testid=[data-testid=\"contact-create-first-name\"s] >> internal:testid=[data-testid=\"text-input\"s]",
+          "key": "Tab"
+        },
+        {
+          "action": "fill",
+          "target": "internal:testid=[data-testid=\"contact-create-last-name\"s] >> internal:testid=[data-testid=\"text-input\"s]",
+          "value": "{{nom}}"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-create-email\"s] >> internal:testid=[data-testid=\"text-input\"s]"
+        },
+        {
+          "action": "fill",
+          "target": "internal:testid=[data-testid=\"contact-create-email\"s] >> internal:testid=[data-testid=\"text-input\"s]",
+          "value": "{{email}}"
+        },
+        {
+          "action": "click",
+          "target": "internal:role=combobox[name=\"Catégorie\"i]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"select-option-Donor\"s]"
+        },
+        {
+          "action": "click",
+          "target": "internal:role=combobox[name=\"Source\"i]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"select-option-Event\"s]"
+        },
+        {
+          "action": "click",
+          "target": "internal:role=combobox[name=\"Adresse\"i]"
+        },
+        {
+          "action": "fill",
+          "target": "internal:role=combobox[name=\"Adresse\"i]",
+          "value": "{{adresse}}"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"dropdown-list-item-highlight\"s] >> nth=0"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-create-submit\"s]"
+        },
+        {
+          "action": "expectUrl",
+          "pattern": "/contacts/[0-9a-f-]{36}"
+        },
+        {
+          "action": "expectVisible",
+          "target": "internal:text=\"{{nom}}\"i >> nth=0"
+        }
+      ],
+      "dataset": "contacts.csv"
+    },
+    {
+      "id": "CTC-002",
+      "title": "Importer les contacts ACA",
+      "tags": [
+        "@aca"
+      ],
+      "dataset": "Contacts_ACA.csv",
+      "label": "{{Prénom}} {{Nom}}",
+      "mappings": {
+        "Titre": {
+          "Monsieur": "Mr",
+          "M": "Mr",
+          "M.": "Mr",
+          "Mr": "Mr",
+          "Madame": "Mme",
+          "Mme": "Mme",
+          "Mademoiselle": "Mlle",
+          "Mlle": "Mlle",
+          "Docteur": "DR",
+          "Dr": "DR",
+          "Dr.": "DR",
+          "*": "Autres"
+        }
+      },
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"sidebar-item-contacts\"s]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-create-button\"s]"
+        },
+        {
+          "action": "call",
+          "function": "hooks.contacts:choisir_civilite",
+          "args": {
+            "code": "{{Titre}}"
+          }
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-create-first-name\"s] >> internal:testid=[data-testid=\"text-input\"s]"
+        },
+        {
+          "action": "fill",
+          "target": "internal:testid=[data-testid=\"contact-create-first-name\"s] >> internal:testid=[data-testid=\"text-input\"s]",
+          "value": "{{Prénom}}"
+        },
+        {
+          "action": "press",
+          "target": "internal:testid=[data-testid=\"contact-create-first-name\"s] >> internal:testid=[data-testid=\"text-input\"s]",
+          "key": "Tab"
+        },
+        {
+          "action": "fill",
+          "target": "internal:testid=[data-testid=\"contact-create-last-name\"s] >> internal:testid=[data-testid=\"text-input\"s]",
+          "value": "{{Nom}}"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-create-email\"s] >> internal:testid=[data-testid=\"text-input\"s]"
+        },
+        {
+          "action": "fill",
+          "target": "internal:testid=[data-testid=\"contact-create-email\"s] >> internal:testid=[data-testid=\"text-input\"s]",
+          "value": "{{Email}}"
+        },
+        {
+          "action": "click",
+          "target": "internal:role=combobox[name=\"Catégorie\"i]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"select-option-Donor\"s]"
+        },
+        {
+          "action": "click",
+          "target": "internal:role=combobox[name=\"Source\"i]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"select-option-Event\"s]"
+        },
+        {
+          "action": "call",
+          "function": "hooks.contacts:choisir_adresse",
+          "args": {
+            "adresse1": "{{Adresse1}}",
+            "cp": "{{CP}}",
+            "ville": "{{VILLE}}"
+          }
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-create-submit\"s]"
+        },
+        {
+          "action": "expectUrl",
+          "pattern": "/contacts/[0-9a-f-]{36}"
+        },
+        {
+          "action": "expectVisible",
+          "target": "internal:text=\"{{Nom}}\"i >> nth=0"
+        }
+      ]
+    }
+  ]
+}

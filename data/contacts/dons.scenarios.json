@@ -1,0 +1,97 @@
+{
+  "feature": "contacts",
+  "scenarios": [
+    {
+      "id": "DON-001",
+      "title": "Ajouter un don",
+      "tags": [
+        "@dons"
+      ],
+      "dataset": "Contacts_ACA.csv",
+      "columns": {
+        "STATUTS_ancien": "STATUTS 1 ancien- 2 nouveau- 3 décès",
+        "1er_don": "1er don/ adhésion",
+        "Mode_paiement": "Mode paiement : 1 CB - 2 Chq - 3 Virement - 4 Espèces",
+        "recu": "N° de reçu",
+        "cotisation_sans": "cotisation sans reçu",
+        "famille_donateur": "famille donateur",
+        "personne_decedee": "personne décédée",
+        "Cerfa_faire": "Cerfa à faire",
+        "Attestation_envoyee": "Attestation \nenvoyée par courrier",
+        "Statut_Commentaire": "Statut / Commentaire"
+      },
+      "mappings": {
+        "Mode_paiement": {
+          "1": "Card",
+          "2": "Cheque",
+          "3": "BankTransfer",
+          "4": "Cash"
+        }
+      },
+      "label": "{{Prénom}} {{Nom}}",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"home-card-cta-donors\"s]"
+        },
+        {
+          "action": "fill",
+          "target": "internal:testid=[data-testid=\"search-input\"s]",
+          "value": "{{Prénom}} {{Nom}}"
+        },
+        {
+          "action": "click",
+          "target": "internal:role=link[name=\"{{Prénom}} {{Nom}}\"i] >> nth=0"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-detail-tab-donations\"s]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"contact-donation-add\"s]"
+        },
+        {
+          "action": "fill",
+          "target": "internal:testid=[data-testid=\"number-input\"s]",
+          "value": "{{Montant}}"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"donation-create-payment-method\"s]"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"select-option-{{Mode_paiement}}\"s]"
+        },
+        {
+          "action": "fill",
+          "target": "internal:testid=[data-testid=\"date-picker-input\"s]",
+          "value": "{{DATE}}"
+        },
+        {
+          "action": "press",
+          "target": "internal:testid=[data-testid=\"date-picker-input\"s]",
+          "key": "Tab"
+        },
+        {
+          "action": "fill",
+          "target": "internal:label=\"Référence transaction\"i",
+          "value": "{{recu}}"
+        },
+        {
+          "action": "click",
+          "target": "internal:testid=[data-testid=\"donation-create-submit\"s]"
+        },
+        {
+          "action": "expectVisible",
+          "target": "internal:text=\"{{DATE}}\"i >> nth=0"
+        }
+      ]
+    }
+  ]
+}

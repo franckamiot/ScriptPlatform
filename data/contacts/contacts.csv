@@ -1,0 +1,3 @@
+prenom,nom,email,adresse
+Alice,Test-{{uid}},alice.{{uid}}@example.com,156 impasse des loges
+Bob,Test-{{uid}},bob.{{uid}}@example.com,10 rue de la Paix

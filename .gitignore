@@ -1,0 +1,13 @@
+.venv
+__pycache__
+.pytest_cache
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+.auth
+
+# Données réelles de donateurs (RGPD) : à ne pas versionner
+data/contacts/Contacts_ACA.csv
+.DS_Store

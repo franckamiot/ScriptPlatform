@@ -1,0 +1,19 @@
+{
+  "feature": "Auth",
+  "scenarios": [
+    {
+      "id": "LOGIN",
+      "title": "Connexion",
+      "anonymous": true,
+      "steps": [
+        { "action": "goto", "url": "/" },
+        {
+          "action": "call",
+          "function": "hooks.auth:connexion",
+          "args": { "organisation": "${PORTAL_SELECTOR}", "user": "${TEST_USER}", "password": "${TEST_PASSWORD}" }
+        },
+        { "action": "expectVisible", "target": "internal:testid=[data-testid=\"sidebar-item-contacts\"s]" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "feature": "Nettoyage",
+  "scenarios": [
+    {
+      "id": "NET-003",
+      "title": "Supprimer dons et contact de chaque ligne de la CSV",
+      "tags": [
+        "@nettoyage"
+      ],
+      "dataset": "Contacts_ACA.csv",
+      "label": "{{Prénom}} {{Nom}}",
+      "steps": [
+        {
+          "action": "call",
+          "function": "hooks.nettoyage:supprimer_dons",
+          "args": {
+            "nom": "{{Prénom}} {{Nom}}"
+          }
+        },
+        {
+          "action": "call",
+          "function": "hooks.nettoyage:supprimer_contact",
+          "args": {
+            "nom": "{{Prénom}} {{Nom}}"
+          }
+        }
+      ]
+    },
+    {
+      "id": "NET-001",
+      "title": "Vider TOUS les dons de la base",
+      "tags": [
+        "@nettoyage_tout"
+      ],
+      "steps": [
+        {
+          "action": "call",
+          "function": "hooks.nettoyage:vider_dons",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "NET-002",
+      "title": "Vider TOUS les contacts de la base",
+      "tags": [
+        "@nettoyage_tout"
+      ],
+      "steps": [
+        {
+          "action": "call",
+          "function": "hooks.nettoyage:vider_contacts",
+          "args": {}
+        }
+      ]
+    }
+  ]
+}
